@@ -25,7 +25,7 @@ body{--bg:#f1f6f2;--fg:#18352a;--panel:#fff;--line:#dce9df}body.dark{--bg:#101e1
 #entryTransition{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#42bd78,#167b49);color:white;pointer-events:auto;clip-path:circle(0% at var(--origin-x,50%) var(--origin-y,50%));transition:clip-path 420ms cubic-bezier(.65,0,.25,1),opacity 380ms ease;opacity:1}#entryTransition[hidden]{display:none}#entryTransition.cover{clip-path:circle(150% at var(--origin-x,50%) var(--origin-y,50%))}#entryTransition.exit{opacity:0;pointer-events:none}.entry-inner{text-align:center;padding:24px;opacity:0;transform:translateY(16px) scale(.9);transition:opacity 220ms ease,transform 320ms cubic-bezier(.2,.8,.2,1.3)}.cover .entry-inner{opacity:1;transform:none}.entry-lion{width:clamp(110px,25vw,180px);margin:auto;filter:drop-shadow(0 12px 12px #124c3840);animation:entryBounce 650ms ease-in-out infinite alternate}.entry-lion svg{width:100%;height:auto;display:block}.entry-inner h2{font-size:clamp(23px,5vw,36px);margin:14px 0 8px;color:white}.entry-inner p{margin:0;color:#e3ffed}.entry-line{width:120px;height:5px;border-radius:10px;background:#ffffff40;margin:22px auto 0;overflow:hidden}.entry-line i{display:block;height:100%;background:white;border-radius:10px;transform-origin:left;animation:entryLoad 850ms linear both}@keyframes entryBounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-9px) rotate(3deg)}}@keyframes entryLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}#welcomeStart.entry-pressed{transform:scale(.94);transition:transform 150ms ease} @media(prefers-reduced-motion:reduce){#entryTransition{display:none!important}}
 </style><style>
 .award-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}.award-heading h3{margin:0}.award-total{margin-bottom:18px}.award-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-bottom:20px}.award-card{min-width:0;border:1px solid var(--line);border-radius:20px;padding:17px;background:var(--panel)}.award-earned{border:2px solid #249b59;background:linear-gradient(145deg,#249b591c,var(--panel));box-shadow:0 3px 0 #249b5933}.award-pending{border-style:dashed;background:var(--panel)}.award-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.award-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#249b5924;font-size:30px;flex-shrink:0}.award-pending .award-icon{filter:grayscale(1);opacity:.55;background:var(--line)}.award-status{font-size:12px;font-weight:750;text-align:right}.award-earned .award-status{color:#16753e}body.dark .award-earned .award-status{color:#78dfa0}.award-pending .award-status{opacity:.75}.award-card h3{font-size:17px;margin:13px 0 5px}.award-card p{font-size:13px;opacity:.8;margin:0 0 14px;min-height:2.5em}.award-card .track{height:8px}.award-pending .track i{background:#89978e}.award-count{font-size:12px;text-align:right;margin-top:7px;opacity:.8}
-</style><section id="welcome" class="welcome" hidden><div class="welcome-head"><h1><span class="brandlion"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Львёнок"><path fill="#a65b32" d="M120 15C150 0 172 23 177 40C211 35 232 62 218 91C244 115 232 147 211 157C217 191 188 214 159 207C142 238 99 238 81 207C49 216 23 190 30 159C0 144 0 108 22 89C9 59 34 35 63 40C72 17 99 5 120 15Z"/><circle cx="68" cy="65" r="26" fill="#f4b65b"/><circle cx="172" cy="65" r="26" fill="#f4b65b"/><circle cx="68" cy="65" r="13" fill="#d88763"/><circle cx="172" cy="65" r="13" fill="#d88763"/><ellipse cx="120" cy="123" rx="77" ry="78" fill="#ffc96e"/><path d="M95 50Q120 28 142 51L132 75L112 65Z" fill="#e9a443"/><ellipse cx="91" cy="112" rx="9" ry="13" fill="#493329"/><ellipse cx="149" cy="112" rx="9" ry="13" fill="#493329"/><circle cx="94" cy="108" r="3" fill="white"/><circle cx="152" cy="108" r="3" fill="white"/><ellipse cx="120" cy="151" rx="43" ry="32" fill="#fff0c9"/><path d="M105 135Q120 127 135 135Q135 145 120 150Q105 145 105 135" fill="#634038"/><path d="M120 150V157Q107 171 99 157M120 157Q133 171 141 157" fill="none" stroke="#634038" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="139" rx="11" ry="6" fill="#ed9879"/><ellipse cx="168" cy="139" rx="11" ry="6" fill="#ed9879"/></svg></span> Bulgario.</h1><button onclick="s.dark=!s.dark;save();render();welcome()">◐ Тема</button></div><div class="welcome-grid"><div><span class="lesson-label"><span class="flag"></span> БОЛГАРСКИЙ С НУЛЯ</span><h2>Заговори<br>на <em>болгарском!</em></h2><p>Открой новый язык вместе с львёнком. Короткие уроки, полезные фразы и маленькие победы каждый день.</p><button id="welcomeStart" class="primary" onclick="enter()">Начать обучение →</button><div class="welcome-features"><span id="welcomeLessonCount">100 уроков</span><span>Без жизней</span><span>Бесплатно</span></div></div><div class="welcome-art"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Львёнок"><path fill="#a65b32" d="M120 15C150 0 172 23 177 40C211 35 232 62 218 91C244 115 232 147 211 157C217 191 188 214 159 207C142 238 99 238 81 207C49 216 23 190 30 159C0 144 0 108 22 89C9 59 34 35 63 40C72 17 99 5 120 15Z"/><circle cx="68" cy="65" r="26" fill="#f4b65b"/><circle cx="172" cy="65" r="26" fill="#f4b65b"/><circle cx="68" cy="65" r="13" fill="#d88763"/><circle cx="172" cy="65" r="13" fill="#d88763"/><ellipse cx="120" cy="123" rx="77" ry="78" fill="#ffc96e"/><path d="M95 50Q120 28 142 51L132 75L112 65Z" fill="#e9a443"/><ellipse cx="91" cy="112" rx="9" ry="13" fill="#493329"/><ellipse cx="149" cy="112" rx="9" ry="13" fill="#493329"/><circle cx="94" cy="108" r="3" fill="white"/><circle cx="152" cy="108" r="3" fill="white"/><ellipse cx="120" cy="151" rx="43" ry="32" fill="#fff0c9"/><path d="M105 135Q120 127 135 135Q135 145 120 150Q105 145 105 135" fill="#634038"/><path d="M120 150V157Q107 171 99 157M120 157Q133 171 141 157" fill="none" stroke="#634038" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="139" rx="11" ry="6" fill="#ed9879"/><ellipse cx="168" cy="139" rx="11" ry="6" fill="#ed9879"/></svg><strong>Здравей, приятелю!</strong></div></div><div class="welcome-foot">Учись в своём темпе · Bulgario <span data-app-version>9.2.2</span></div></section><aside><h1><span class="brandlion"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Львёнок"><path fill="#a65b32" d="M120 15C150 0 172 23 177 40C211 35 232 62 218 91C244 115 232 147 211 157C217 191 188 214 159 207C142 238 99 238 81 207C49 216 23 190 30 159C0 144 0 108 22 89C9 59 34 35 63 40C72 17 99 5 120 15Z"/><circle cx="68" cy="65" r="26" fill="#f4b65b"/><circle cx="172" cy="65" r="26" fill="#f4b65b"/><circle cx="68" cy="65" r="13" fill="#d88763"/><circle cx="172" cy="65" r="13" fill="#d88763"/><ellipse cx="120" cy="123" rx="77" ry="78" fill="#ffc96e"/><path d="M95 50Q120 28 142 51L132 75L112 65Z" fill="#e9a443"/><ellipse cx="91" cy="112" rx="9" ry="13" fill="#493329"/><ellipse cx="149" cy="112" rx="9" ry="13" fill="#493329"/><circle cx="94" cy="108" r="3" fill="white"/><circle cx="152" cy="108" r="3" fill="white"/><ellipse cx="120" cy="151" rx="43" ry="32" fill="#fff0c9"/><path d="M105 135Q120 127 135 135Q135 145 120 150Q105 145 105 135" fill="#634038"/><path d="M120 150V157Q107 171 99 157M120 157Q133 171 141 157" fill="none" stroke="#634038" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="139" rx="11" ry="6" fill="#ed9879"/><ellipse cx="168" cy="139" rx="11" ry="6" fill="#ed9879"/></svg></span> Bulgario<span style="color:#e45d5d">.</span></h1><nav id="nav"></nav><p class="muted">Болгарский с нуля · v<span data-app-version>9.2.2</span></p><button class="home-link" onclick="welcome()">← На главную</button></aside><main><section id="view"></section><section class="right" id="right"></section></main><script src="voice-manifest.js"></script><script>
+</style><section id="welcome" class="welcome" hidden><div class="welcome-head"><h1><span class="brandlion"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Львёнок"><path fill="#a65b32" d="M120 15C150 0 172 23 177 40C211 35 232 62 218 91C244 115 232 147 211 157C217 191 188 214 159 207C142 238 99 238 81 207C49 216 23 190 30 159C0 144 0 108 22 89C9 59 34 35 63 40C72 17 99 5 120 15Z"/><circle cx="68" cy="65" r="26" fill="#f4b65b"/><circle cx="172" cy="65" r="26" fill="#f4b65b"/><circle cx="68" cy="65" r="13" fill="#d88763"/><circle cx="172" cy="65" r="13" fill="#d88763"/><ellipse cx="120" cy="123" rx="77" ry="78" fill="#ffc96e"/><path d="M95 50Q120 28 142 51L132 75L112 65Z" fill="#e9a443"/><ellipse cx="91" cy="112" rx="9" ry="13" fill="#493329"/><ellipse cx="149" cy="112" rx="9" ry="13" fill="#493329"/><circle cx="94" cy="108" r="3" fill="white"/><circle cx="152" cy="108" r="3" fill="white"/><ellipse cx="120" cy="151" rx="43" ry="32" fill="#fff0c9"/><path d="M105 135Q120 127 135 135Q135 145 120 150Q105 145 105 135" fill="#634038"/><path d="M120 150V157Q107 171 99 157M120 157Q133 171 141 157" fill="none" stroke="#634038" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="139" rx="11" ry="6" fill="#ed9879"/><ellipse cx="168" cy="139" rx="11" ry="6" fill="#ed9879"/></svg></span> Bulgario.</h1><button onclick="s.dark=!s.dark;save();render();welcome()">◐ Тема</button></div><div class="welcome-grid"><div><span class="lesson-label"><span class="flag"></span> БОЛГАРСКИЙ С НУЛЯ</span><h2>Заговори<br>на <em>болгарском!</em></h2><p>Открой новый язык вместе с львёнком. Короткие уроки, полезные фразы и маленькие победы каждый день.</p><button id="welcomeStart" class="primary" onclick="enter()">Начать обучение →</button><div class="welcome-features"><span id="welcomeLessonCount">100 уроков</span><span>Без жизней</span><span>Бесплатно</span></div></div><div class="welcome-art"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Львёнок"><path fill="#a65b32" d="M120 15C150 0 172 23 177 40C211 35 232 62 218 91C244 115 232 147 211 157C217 191 188 214 159 207C142 238 99 238 81 207C49 216 23 190 30 159C0 144 0 108 22 89C9 59 34 35 63 40C72 17 99 5 120 15Z"/><circle cx="68" cy="65" r="26" fill="#f4b65b"/><circle cx="172" cy="65" r="26" fill="#f4b65b"/><circle cx="68" cy="65" r="13" fill="#d88763"/><circle cx="172" cy="65" r="13" fill="#d88763"/><ellipse cx="120" cy="123" rx="77" ry="78" fill="#ffc96e"/><path d="M95 50Q120 28 142 51L132 75L112 65Z" fill="#e9a443"/><ellipse cx="91" cy="112" rx="9" ry="13" fill="#493329"/><ellipse cx="149" cy="112" rx="9" ry="13" fill="#493329"/><circle cx="94" cy="108" r="3" fill="white"/><circle cx="152" cy="108" r="3" fill="white"/><ellipse cx="120" cy="151" rx="43" ry="32" fill="#fff0c9"/><path d="M105 135Q120 127 135 135Q135 145 120 150Q105 145 105 135" fill="#634038"/><path d="M120 150V157Q107 171 99 157M120 157Q133 171 141 157" fill="none" stroke="#634038" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="139" rx="11" ry="6" fill="#ed9879"/><ellipse cx="168" cy="139" rx="11" ry="6" fill="#ed9879"/></svg><strong>Здравей, приятелю!</strong></div></div><div class="welcome-foot">Учись в своём темпе · Bulgario <span data-app-version>10.0</span></div></section><aside><h1><span class="brandlion"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Львёнок"><path fill="#a65b32" d="M120 15C150 0 172 23 177 40C211 35 232 62 218 91C244 115 232 147 211 157C217 191 188 214 159 207C142 238 99 238 81 207C49 216 23 190 30 159C0 144 0 108 22 89C9 59 34 35 63 40C72 17 99 5 120 15Z"/><circle cx="68" cy="65" r="26" fill="#f4b65b"/><circle cx="172" cy="65" r="26" fill="#f4b65b"/><circle cx="68" cy="65" r="13" fill="#d88763"/><circle cx="172" cy="65" r="13" fill="#d88763"/><ellipse cx="120" cy="123" rx="77" ry="78" fill="#ffc96e"/><path d="M95 50Q120 28 142 51L132 75L112 65Z" fill="#e9a443"/><ellipse cx="91" cy="112" rx="9" ry="13" fill="#493329"/><ellipse cx="149" cy="112" rx="9" ry="13" fill="#493329"/><circle cx="94" cy="108" r="3" fill="white"/><circle cx="152" cy="108" r="3" fill="white"/><ellipse cx="120" cy="151" rx="43" ry="32" fill="#fff0c9"/><path d="M105 135Q120 127 135 135Q135 145 120 150Q105 145 105 135" fill="#634038"/><path d="M120 150V157Q107 171 99 157M120 157Q133 171 141 157" fill="none" stroke="#634038" stroke-width="4" stroke-linecap="round"/><ellipse cx="72" cy="139" rx="11" ry="6" fill="#ed9879"/><ellipse cx="168" cy="139" rx="11" ry="6" fill="#ed9879"/></svg></span> Bulgario<span style="color:#e45d5d">.</span></h1><nav id="nav"></nav><p class="muted">Болгарский с нуля · v<span data-app-version>10.0</span></p><button class="home-link" onclick="welcome()">← На главную</button></aside><main><section id="view"></section><section class="right" id="right"></section></main><script src="voice-manifest.js"></script><script>
 const basics=[["Привет и пока", "👋", "Здравей|Привет;Довиждане|До свидания;Да|Да;Не|Нет", "Здравей — приветствие одного знакомого человека."], ["Вежливые слова", "💬", "Благодаря|Спасибо;Моля|Пожалуйста;Извинете|Извините", "Моля также употребляется в значении «прошу»."], ["Утро и вечер", "☀️", "Добро утро|Доброе утро;Добър ден|Добрый день;Добър вечер|Добрый вечер;Лека нощ|Спокойной ночи", "Запоминай приветствия целиком, не нужно пока разбирать грамматику."], ["Как дела?", "🙂", "Как си?|Как дела?;Добре съм|У меня всё хорошо;Не разбирам|Я не понимаю", "Как си? — неформальный вопрос одному человеку."], ["Первые продукты", "🍎", "вода|вода;хляб|хлеб;мляко|молоко;чай|чай", "Сначала узнавай слова, затем попробуй переводить в обратную сторону."], ["Я хочу", "🥛", "Искам вода|Я хочу воды;Искам чай|Я хочу чаю;Искам хляб|Я хочу хлеба", "Искам означает я хочу. После него можно поставить название продукта."], ["В кафе", "☕", "кафе|кофе;Искам кафе|Я хочу кофе;Чай, моля|Чай, пожалуйста;Вода, моля|Вода, пожалуйста", "Моля делает просьбу вежливой."], ["Я и ты", "👤", "аз|я;ти|ты;той|он;тя|она", "Местоимения похожи на русские, но аз означает я."], ["Мы и вы", "👥", "ние|мы;вие|вы;те|они;то|оно", "Вие также используется при вежливом обращении."], ["Первые предложения", "💬", "Аз съм тук|Я здесь;Ти си тук|Ты здесь;Той е тук|Он здесь;Тя е тук|Она здесь", "Съм, си, е — формы глагола быть. В русском они часто опускаются."], ["Знакомство", "🙂", "Казвам се|Меня зовут;Аз съм от България|Я из Болгарии;Приятно ми е|Приятно познакомиться", "Съм используется в настоящем времени."], ["Числа до пяти", "🔢", "едно|один;две|два;три|три;четири|четыре;пет|пять", "Едно и две — формы, употребляемые при счёте; род числительных зависит от существительного."]];const oldUnits=[['Первые слова','👋','Здравей|Привет;Добро утро|Доброе утро;Добър ден|Добрый день;Добър вечер|Добрый вечер;Лека нощ|Спокойной ночи;Довиждане|До свидания;Благодаря|Спасибо;Моля|Пожалуйста'],['Вежливость','💬','Да|Да;Не|Нет;Извинете|Извините;Разбира се|Конечно;Как си?|Как дела?;Добре съм|У меня всё хорошо;Не разбирам|Я не понимаю;Приятно ми е|Приятно познакомиться'],['Люди и семья','👨‍👩‍👧','майка|мама;баща|папа;брат|брат;сестра|сестра;дете|ребёнок;семейство|семья;приятел|друг;жена|женщина'],['Еда и напитки','🍎','вода|вода;хляб|хлеб;мляко|молоко;сирене|брынза;ябълка|яблоко;кафе|кофе;чай|чай;супа|суп'],['Числа','🔢','едно|одно;две|две;три|три;четири|четыре;пет|пять;шест|шесть;седем|семь;осем|восемь;девет|девять;десет|десять'],['Город','🏙️','улица|улица;магазин|магазин;гара|вокзал;летище|аэропорт;автобус|автобус;влак|поезд;училище|школа;болница|больница'],['Полезные фразы','✈️','Колко струва?|Сколько стоит?;Къде е гарата?|Где вокзал?;Искам вода|Я хочу воды;Говорите ли руски?|Вы говорите по-русски?;Не знам|Я не знаю;Помогнете ми|Помогите мне;До утре|До завтра;Всичко е наред|Всё в порядке'],['Местоимения','👤','аз|я;ти|ты;той|он;тя|она;то|оно;ние|мы;вие|вы;те|они'],['Глагол быть','✨','аз съм|я (форма быть);ти си|ты (форма быть);той е|он (форма быть);тя е|она (форма быть);ние сме|мы (форма быть);вие сте|вы (форма быть);те са|они (форма быть)'],['Цвета','🎨','червен|красный;зелен|зелёный;син|синий;бял|белый;черен|чёрный;жълт|жёлтый;сив|серый;розов|розовый'],['Дом','🏡','къща|дом;стая|комната;врата|дверь;прозорец|окно;маса|стол;стол|стул;легло|кровать;кухня|кухня'],['Время','🕒','днес|сегодня;утре|завтра;вчера|вчера;сутрин|утром;вечер|вечером;сега|сейчас;после|потом;винаги|всегда'],['Действия','🚶','чета|я читаю;пиша|я пишу;говоря|я говорю;слушам|я слушаю;работя|я работаю;уча|я учусь;спя|я сплю;ям|я ем'],['Покупки','🛍️','цена|цена;пари|деньги;евтино|дёшево;скъпо|дорого;сметка|счёт;торба|сумка;плащам|я плачу;купувам|я покупаю'],['Погода','☀️','слънце|солнце;дъжд|дождь;сняг|снег;вятър|ветер;топло|тепло;студено|холодно;облак|облако;мъгла|туман'],['В ресторане','🍽️','меню|меню;салата|салат;риба|рыба;месо|мясо;ориз|рис;картофи|картофель;вкусно|вкусно;Наздраве!|За здоровье!'],['Диалоги','💬','Казвам се|Меня зовут;Откъде си?|Откуда ты?;Аз съм от България|Я из Болгарии;Къде живееш?|Где ты живёшь?;Уча български|Я учу болгарский;Може ли?|Можно?;Говорете по-бавно|Говорите медленнее;До скоро!|До скорого!']].map(([name,icon,words])=>({name,icon,words:words.split(';').map(x=>x.split('|'))}));const units=[...basics.map(([name,icon,words,tip])=>({name,icon,tip,words:words.split(";").map(x=>x.split("|"))})),...oldUnits,...[["Числа до двадцати", "🔢", "единадесет|одиннадцать;дванадесет|двенадцать;тринадесет|тринадцать;четиринадесет|четырнадцать;петнадесет|пятнадцать;двадесет|двадцать"], ["Дни недели", "📅", "понеделник|понедельник;вторник|вторник;сряда|среда;четвъртък|четверг;петък|пятница;събота|суббота;неделя|воскресенье"], ["Месяцы", "📅", "януари|январь;февруари|февраль;март|март;април|апрель;май|май;юни|июнь"], ["Вторая половина года", "☀️", "юли|июль;август|август;септември|сентябрь;октомври|октябрь;ноември|ноябрь;декември|декабрь"], ["Фрукты", "🍐", "круша|груша;банан|банан;портокал|апельсин;грозде|виноград;ягода|клубника"], ["Овощи", "🥕", "домат|помидор;краставица|огурец;морков|морковь;лук|лук;зеле|капуста"], ["Одежда", "👕", "риза|рубашка;рокля|платье;панталон|брюки;обувки|обувь;яке|куртка"], ["Направления", "🧭", "наляво|налево;надясно|направо;направо|прямо;близо|близко;далеч|далеко"], ["В транспорте", "🚆", "билет|билет;спирка|остановка;метро|метро;такси|такси;пътувам|я путешествую"], ["В гостинице", "🏨", "хотел|гостиница;ключ|ключ;резервация|бронь;Имате ли свободна стая?|У вас есть свободная комната?"], ["Вопросы", "❓", "кой|кто;какво|что;къде|где;кога|когда;защо|почему;как|как"], ["Мои вещи", "🎒", "моята чанта|моя сумка;моят телефон|мой телефон;моето палто|моё пальто;моите книги|мои книги"], ["Что я могу", "💬", "Мога да чета|Я могу читать;Мога да пиша|Я могу писать;Не мога да плувам|Я не умею плавать;Мога да помогна|Я могу помочь"], ["Планы", "🗓️", "Ще уча|Я буду учиться;Ще работя|Я буду работать;Ще пътувам|Я буду путешествовать;Ще се видим утре|Увидимся завтра"], ["В магазине", "🛒", "Имате ли хляб?|У вас есть хлеб?;Искам тази риза|Я хочу эту рубашку;Много е скъпо|Это очень дорого;Може ли с карта?|Можно картой?"], ["Самочувствие", "🌿", "Уморен съм|Я устал;Гладен съм|Я голоден;Жаден съм|Я хочу пить;Боли ме главата|У меня болит голова"], ["У врача", "🩺", "лекар|врач;аптека|аптека;лекарство|лекарство;Имам нужда от лекар|Мне нужен врач"], ["Свободное время", "🎵", "музика|музыка;книга|книга;филм|фильм;спорт|спорт;разходка|прогулка"], ["Мой день", "🌅", "Ставам рано|Я встаю рано;Пия кафе|Я пью кофе;Отивам на работа|Я иду на работу;Вечер чета книга|Вечером я читаю книгу"], ["Разговор", "🤝", "Как се казваш?|Как тебя зовут?;На колко години си?|Сколько тебе лет?;Къде работиш?|Где ты работаешь?;Радвам се да те видя|Рад тебя видеть"], ["В кафе: диалог", "☕", "Какво ще желаете?|Что будете заказывать?;Едно кафе, моля|Один кофе, пожалуйста;Сметката, моля|Счёт, пожалуйста;Благодаря ви|Спасибо вам"]].map(([name,icon,words])=>({name,icon,words:words.split(";").map(x=>x.split("|"))}))];units.push(...[{"name": "Дом и комнаты", "icon": "🏠", "words": [["стая", "комната"], ["кухня", "кухня"], ["баня", "ванная"], ["спалня", "спальня"]]}, {"name": "Мебель", "icon": "🛋️", "words": [["маса", "стол"], ["стол", "стул"], ["легло", "кровать"], ["шкаф", "шкаф"]]}, {"name": "Посуда", "icon": "🍽️", "words": [["чиния", "тарелка"], ["чаша", "чашка"], ["лъжица", "ложка"], ["вилица", "вилка"]]}, {"name": "Уборка", "icon": "🧹", "words": [["метла", "метла"], ["прах", "пыль"], ["сапун", "мыло"], ["чистя", "убираю"]]}, {"name": "Ванная", "icon": "🧼", "words": [["кърпа", "полотенце"], ["душ", "душ"], ["четка", "щётка"], ["огледало", "зеркало"]]}, {"name": "Завтрак", "icon": "🥣", "words": [["закуска", "завтрак"], ["масло", "масло"], ["мед", "мёд"], ["кисело мляко", "йогурт"]]}, {"name": "Обед", "icon": "🍲", "words": [["обяд", "обед"], ["супа", "суп"], ["ориз", "рис"], ["салата", "салат"]]}, {"name": "Ужин", "icon": "🍴", "words": [["вечеря", "ужин"], ["риба", "рыба"], ["месо", "мясо"], ["картофи", "картофель"]]}, {"name": "Вкус", "icon": "🍋", "words": [["сладък", "сладкий"], ["солен", "солёный"], ["кисел", "кислый"], ["горчив", "горький"]]}, {"name": "Покупки", "icon": "🛒", "words": [["магазин", "магазин"], ["цена", "цена"], ["касова бележка", "чек"], ["торба", "сумка"]]}, {"name": "Оплата", "icon": "💳", "words": [["плащам", "плачу"], ["в брой", "наличными"], ["карта", "карта"], ["ресто", "сдача"]]}, {"name": "Размеры", "icon": "📏", "words": [["размер", "размер"], ["тесен", "узкий"], ["широк", "широкий"], ["дълъг", "длинный"]]}, {"name": "Обувь", "icon": "👟", "words": [["ботуши", "сапоги"], ["чорапи", "носки"], ["сандали", "сандалии"], ["връзки", "шнурки"]]}, {"name": "Погода", "icon": "🌦️", "words": [["облак", "облако"], ["вятър", "ветер"], ["дъжд", "дождь"], ["сняг", "снег"]]}, {"name": "Природа", "icon": "🌳", "words": [["дърво", "дерево"], ["гора", "лес"], ["река", "река"], ["езеро", "озеро"]]}, {"name": "Море", "icon": "🌊", "words": [["море", "море"], ["плаж", "пляж"], ["пясък", "песок"], ["вълна", "волна"]]}, {"name": "Горы", "icon": "⛰️", "words": [["планина", "гора"], ["връх", "вершина"], ["пътека", "тропа"], ["камък", "камень"]]}, {"name": "Животные", "icon": "🐾", "words": [["кон", "лошадь"], ["овца", "овца"], ["крава", "корова"], ["коза", "коза"]]}, {"name": "Птицы", "icon": "🐦", "words": [["птица", "птица"], ["гълъб", "голубь"], ["орел", "орёл"], ["врабче", "воробей"]]}, {"name": "Город", "icon": "🏙️", "words": [["улица", "улица"], ["площад", "площадь"], ["мост", "мост"], ["сграда", "здание"]]}, {"name": "Транспорт", "icon": "🚌", "words": [["автобус", "автобус"], ["влак", "поезд"], ["трамвай", "трамвай"], ["спирка", "остановка"]]}, {"name": "В аэропорту", "icon": "✈️", "words": [["летище", "аэропорт"], ["полет", "рейс"], ["багаж", "багаж"], ["паспорт", "паспорт"]]}, {"name": "В гостинице", "icon": "🏨", "words": [["хотел", "отель"], ["резервация", "бронирование"], ["ключ", "ключ"], ["рецепция", "стойка регистрации"]]}, {"name": "Время", "icon": "⏰", "words": [["час", "час"], ["минута", "минута"], ["секунда", "секунда"], ["половин час", "полчаса"]]}, {"name": "Распорядок", "icon": "🌅", "words": [["ставам", "встаю"], ["работя", "работаю"], ["почивам", "отдыхаю"], ["лягам", "ложусь"]]}, {"name": "Школа", "icon": "🏫", "words": [["училище", "школа"], ["учител", "учитель"], ["ученик", "ученик"], ["тетрадка", "тетрадь"]]}, {"name": "Учёба", "icon": "📚", "words": [["чета", "читаю"], ["пиша", "пишу"], ["уча", "учусь"], ["слушам", "слушаю"]]}, {"name": "Работа", "icon": "💼", "words": [["офис", "офис"], ["колега", "коллега"], ["среща", "встреча"], ["задача", "задача"]]}, {"name": "Компьютер", "icon": "💻", "words": [["екран", "экран"], ["клавиатура", "клавиатура"], ["мишка", "мышь"], ["файл", "файл"]]}, {"name": "Телефон", "icon": "📱", "words": [["телефон", "телефон"], ["съобщение", "сообщение"], ["обаждане", "звонок"], ["зарядно", "зарядное устройство"]]}, {"name": "Спорт", "icon": "⚽", "words": [["топка", "мяч"], ["отбор", "команда"], ["мач", "матч"], ["победа", "победа"]]}, {"name": "Музыка", "icon": "🎵", "words": [["песен", "песня"], ["певец", "певец"], ["китара", "гитара"], ["пиано", "пианино"]]}, {"name": "Кино", "icon": "🎬", "words": [["филм", "фильм"], ["актьор", "актёр"], ["сцена", "сцена"], ["билет", "билет"]]}, {"name": "Здоровье", "icon": "🩺", "words": [["лекар", "врач"], ["болница", "больница"], ["аптека", "аптека"], ["лекарство", "лекарство"]]}, {"name": "Тело", "icon": "👋", "words": [["глава", "голова"], ["ръка", "рука"], ["крак", "нога"], ["гръб", "спина"]]}, {"name": "Самочувствие", "icon": "❤️", "words": [["Боли ме главата", "У меня болит голова"], ["Имам температура", "У меня температура"], ["Уморен съм", "Я устал"], ["Не се чувствам добре", "Я плохо себя чувствую"]]}, {"name": "Просьбы", "icon": "🙏", "words": [["Помогнете ми", "Помогите мне"], ["Повторете, моля", "Повторите, пожалуйста"], ["Говорете по-бавно", "Говорите медленнее"], ["Може ли?", "Можно?"]]}, {"name": "Вопросы", "icon": "❓", "words": [["Кой?", "Кто?"], ["Къде?", "Где?"], ["Кога?", "Когда?"], ["Защо?", "Почему?"]]}, {"name": "Место", "icon": "📍", "words": [["тук", "здесь"], ["там", "там"], ["вътре", "внутри"], ["вън", "снаружи"]]}, {"name": "Частота", "icon": "🔁", "words": [["винаги", "всегда"], ["често", "часто"], ["понякога", "иногда"], ["никога", "никогда"]]}, {"name": "Связки", "icon": "🔗", "words": [["и", "и"], ["но", "но"], ["или", "или"], ["защото", "потому что"]]}, {"name": "Мнения", "icon": "💭", "words": [["Мисля, че да", "Думаю, что да"], ["Съгласен съм", "Я согласен"], ["Не знам", "Я не знаю"], ["Разбирам", "Я понимаю"]]}, {"name": "Планы", "icon": "🗓️", "words": [["днес", "сегодня"], ["утре", "завтра"], ["вдругиден", "послезавтра"], ["следващата седмица", "на следующей неделе"]]}, {"name": "Прошедшее", "icon": "⌛", "words": [["вчера", "вчера"], ["миналата седмица", "на прошлой неделе"], ["Бях вкъщи", "Я был дома"], ["Четох книга", "Я читал книгу"]]}, {"name": "Будущее", "icon": "🚀", "words": [["Ще дойда", "Я приду"], ["Ще чакам", "Я буду ждать"], ["Ще уча", "Я буду учиться"], ["Ще се видим", "Увидимся"]]}, {"name": "Приглашения", "icon": "🎉", "words": [["Ела с мен", "Пойдём со мной"], ["Имаш ли време?", "У тебя есть время?"], ["Да се срещнем", "Давай встретимся"], ["С удоволствие", "С удовольствием"]]}, {"name": "В ресторане", "icon": "🍽️", "words": [["Имате ли меню?", "У вас есть меню?"], ["Без захар, моля", "Без сахара, пожалуйста"], ["Много е вкусно", "Очень вкусно"], ["Може ли сметката?", "Можно счёт?"]]}, {"name": "Как пройти", "icon": "🧭", "words": [["Къде е гарата?", "Где вокзал?"], ["Колко е далеч?", "Как далеко?"], ["Завийте наляво", "Поверните налево"], ["Продължете направо", "Продолжайте прямо"]]}, {"name": "Знакомство", "icon": "🤝", "words": [["Откъде си?", "Откуда ты?"], ["Къде живееш?", "Где ты живёшь?"], ["Приятно ми е", "Приятно познакомиться"], ["Как се казваш?", "Как тебя зовут?"]]}, {"name": "Общение", "icon": "💬", "words": [["Може ли да попитам?", "Можно спросить?"], ["Какво означава това?", "Что это значит?"], ["Не съм сигурен", "Я не уверен"], ["До следващия път", "До следующего раза"]]}]);const all=units.flatMap(u=>u.words);let s;try{s=JSON.parse(localStorage.bulgario)||{}}catch{s={}};s={xp:0,done:[],known:[],errors:[],days:[],dark:true,voice:"system",...s};if(s.courseVersion!==5){s.done=s.courseVersion===4?s.done.map(i=>({2:0,3:1,4:2,5:3,9:4,10:5,6:7,7:8,8:9,11:11}[i]??(i>=12?i:-1))).filter(i=>i>=0&&i<units.length):s.done.filter(i=>Number.isInteger(i)&&i>=0&&i<oldUnits.length).map(i=>i+basics.length);s.courseVersion=5;localStorage.bulgario=JSON.stringify(s)}if(!s.neural9){s.neural9=true;s.voiceRate=1;}s.daily=s.daily||{};s.goal=s.goal||1;let page='learn',run=null;const $=id=>document.getElementById(id);function awardList(){return [['🌱','Первый шаг','Заверши первый урок',s.done.length,1],['📖','20 слов','Освой 20 слов',s.known.length,20],['⚡','100 XP','Набери 100 XP',s.xp,100],['🔥','3 дня подряд','Занимайся 3 дня подряд',streak(),3],['🔥','7 дней подряд','Занимайся 7 дней подряд',streak(),7],['⚡','1000 XP','Набери 1000 XP',s.xp,1000],['📚','50 уроков','Заверши 50 уроков',s.done.length,50],['🏆','Весь курс','Заверши все уроки',s.done.length,units.length]]}
 function earnedCount(){return awardList().filter(a=>a[3]>=a[4]).length}
 function haptic(kind){if(s.haptics===false||typeof navigator.vibrate!=='function')return;try{navigator.vibrate(({good:25,bad:[45,65,45],finish:[45,65,45,65,85],award:[30,55,30,55,110]})[kind]||25)}catch{}}
@@ -68,9 +68,257 @@ function lessonMotion(i,btn){if(pathButton===btn){closePath();return}closePath()
 document.addEventListener('click',e=>{if(pathPanel&&!e.target.closest('.lesson-popover,.node .circle'))closePath()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePath()});window.addEventListener('resize',positionPath);window.addEventListener('scroll',positionPath,{passive:true,capture:true});window.visualViewport?.addEventListener('resize',positionPath);
 const originalRender=render;render=function(){closePath();originalRender();if(run||page!=='learn')return;const hero=$('view').querySelector('.hero');if(!hero)return;let next=units.findIndex((_,i)=>!s.done.includes(i));let card=document.createElement('div');card.className='next-card';card.innerHTML=`<div><small>ТВОЙ СЛЕДУЮЩИЙ ШАГ</small><h3>${next<0?'Курс пройден!':units[next].name}</h3><span class="muted">${next<0?'Закрепи знания в тренировке':'Урок '+(next+1)+' из '+units.length}</span></div><button class="primary" id="nextLesson">${next<0?'Повторение':'Продолжить →'}</button>`;hero.after(card);card.querySelector('button').onclick=()=>next<0?go('practice'):intro(next)};
 document.addEventListener('keydown',e=>{if(!run||run.finished||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|BUTTON|SELECT/.test(document.activeElement?.tagName||''))return;if(/^[1-4]$/.test(e.key)&&!run.checked&&document.querySelectorAll('.choice').length>=Number(e.key)){pick(Number(e.key)-1);e.preventDefault()}else if(e.key==='Enter'&&$('check')){e.preventDefault();check()}});
-const APP_VERSION="9.2.2";
+const APP_VERSION="10.0";
 document.querySelectorAll("[data-app-version]").forEach(el=>el.textContent=APP_VERSION);
 document.getElementById("welcomeLessonCount").textContent=units.length+" уроков";
+/* Bulgario 10 enhancements. No external dependencies or new stored progress fields. */
+function lionMarkup(){
+ const svg=document.querySelector('.welcome-art svg');
+ return svg?svg.outerHTML:'🦁';
+}
+function weekMarkup(){
+ const labels=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+ return Array.from({length:7},(_,i)=>{
+  const d=new Date();d.setDate(d.getDate()-6+i);
+  const completed=(s.days||[]).includes(date(d)),today=i===6;
+  return `<div class="day-cell ${completed?'is-done':''} ${today?'is-today':''}" aria-label="${labels[d.getDay()]} ${completed?'занятие выполнено':'занятия нет'}"><span>${labels[d.getDay()]}</span><i>${completed?'✓':'·'}</i></div>`;
+ }).join('');
+}
+function dashboard(){
+ const count=Math.max(0,Number(s.daily?.[date()]||0)),goal=Math.max(1,Number(s.goal)||1),percent=Math.min(100,count/goal*100);
+ $('right').innerHTML=`<section class="panel dashboard-panel">
+ <div class="dash-head"><span><span class="flag"></span> Болгарский</span><span class="level-badge">Уровень ${1+Math.floor(s.xp/250)}</span></div>
+ <div class="stat-pair"><div class="stat-cell"><div class="stat-value">🔥 ${streak()}</div><small>Дней подряд</small></div><div class="stat-cell"><div class="stat-value">⚡ ${s.xp}</div><small>Всего XP</small></div></div></section>
+ <section class="panel dashboard-panel"><h3>Цель на сегодня</h3><div class="goal-line"><div class="goal-ring" role="progressbar" aria-label="Ежедневная цель" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(goal,count)}" style="--p:${percent}" data-count="${Math.min(goal,count)}/${goal}"></div><div class="goal-copy"><b>${count>=goal?'Цель выполнена!':'Ещё '+(goal-count)+' до цели'}</b><span>${count>=goal?'Отличная работа!':'Продолжай заниматься'}</span></div></div><div class="week-row">${weekMarkup()}</div></section>
+ <section class="panel coach-card"><div class="mascot">${lionMarkup()}</div><div><b>${s.done.length?'Продолжай в своём темпе!':'Начни с первого урока!'}</b><p class="muted">${s.known.length?('Ты уже знаешь '+s.known.length+' слов.'):'Даже 5 минут в день имеют значение.'}</p></div></section>`;
+}
+function refreshCheck(){
+ if(!run||run.finished||run.checked||!$('check'))return;
+ const q=run.q[run.pos];
+ const ready=q.tiles?Boolean($('built')?.children.length):q.type?Boolean($('answer')?.value.trim()):run.selected!==null&&run.selected!==undefined;
+ $('check').disabled=!ready;
+}
+function decorateMap(){
+ const view=$('view');
+ const next=units.findIndex((_,i)=>!s.done.includes(i));
+ const p=view.querySelector('.hero + .next-card + p.muted');
+ if(p){p.classList.add('course-progress');p.innerHTML=`<span>${s.done.length} из ${units.length} уроков</span><strong>${Math.round(s.done.length/units.length*100)}%</strong>`;}
+ view.querySelectorAll('.node').forEach((node,i)=>{
+  const done=s.done.includes(i),current=i===next,button=node.querySelector('.circle'),locked=button.classList.contains('locked');
+  node.classList.add(done?'node-done':current?'node-current':'node-locked');
+  button.setAttribute('aria-label',`${units[i].name}, урок ${i+1}, ${done?'пройден':locked?'закрыт':'доступен'}`);button.setAttribute('aria-expanded','false');
+  const label=document.createElement('span');label.className='node-state';label.textContent=done?'✓ Пройден':current?'Следующий урок':'Закрыт';
+  node.lastElementChild.append(label);
+ });
+ const stats=document.createElement('div');stats.className='mobile-summary';
+ const count=Math.min(s.goal,s.daily?.[date()]||0);
+ stats.innerHTML=`<span>🔥 <strong>${streak()}</strong> дн.</span><span>⚡ <strong>${s.xp}</strong> XP</span><span class="summary-goal">${count>=s.goal?'✓ Цель выполнена':'Цель: '+count+'/'+s.goal}</span>`;
+ view.prepend(stats);
+}
+function decorateNav(){
+ $('nav').querySelectorAll('button').forEach(b=>{
+  const label=b.textContent;const pos=label.indexOf(' ');
+  if(pos>0)b.innerHTML=`<span class="nav-icon" aria-hidden="true">${label.slice(0,pos)}</span><span>${label.slice(pos+1)}</span>`;
+  if(b.classList.contains('active'))b.setAttribute('aria-current','page');
+ });
+}
+const auroraRender=render;
+render=function(){
+ document.body.classList.toggle('in-lesson',Boolean(run));
+ auroraRender();
+ decorateNav();dashboard();
+ if(!run&&page==='learn')decorateMap();
+ if(!run&&page!=='learn')$('view').querySelector(':scope > h2')?.classList.add('page-heading');
+};
+const auroraStart=start;
+start=function(i){
+ const previous=run;
+ auroraStart(i);
+ if(run&&run!==previous){run.combo=0;run.maxCombo=0;run.startedAt=Date.now();window.scrollTo(0,0);}
+};
+const auroraWelcome=welcome;
+welcome=function(){
+ if(player){player.pause();player=null}
+ speechToken++;
+ document.body.classList.remove('in-lesson');
+ auroraWelcome();
+};
+const auroraPick=pick;
+pick=function(i){auroraPick(i);refreshCheck();document.querySelectorAll('.choice').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===run?.selected)))};
+const auroraTile=tile;
+tile=function(b){auroraTile(b);refreshCheck()};
+function nextAfterResult(){
+ if(!run?.finished)return;
+ const i=units.findIndex((_,j)=>!s.done.includes(j));
+ if(i<0){go('practice');return;}
+ run=null;page='learn';render();intro(i);
+}
+function showLessonResult(r){
+  const success=r.i<0||r.correct/r.total>=.7;
+  if(!r.finished){
+   const beforeAwards=earnedCount();
+   r.finished=true;
+   if(r.i>=0&&success&&!s.done.includes(r.i)){s.done.push(r.i);aliveUnlocked=r.i+1;r.unlocked=r.i+1<units.length;}
+   if(!s.days.includes(date()))s.days.push(date());s.daily[date()]=(s.daily[date()]||0)+1;
+   r.newAwards=(r.newAwards||0)+Math.max(0,earnedCount()-beforeAwards);
+   save();reaction(r.newAwards?'award':success?'finish':'bad');
+  }
+  const accuracy=Math.round(r.correct/r.total*100),xp=s.xp-r.startXP, next=units.findIndex((_,i)=>!s.done.includes(i));
+  $('view').innerHTML=`<section class="panel result-screen">
+    <div class="result-medal" aria-hidden="true">${lionMarkup()}<span>${success?'🏆':'🌱'}</span></div>
+    <h2>${success?'Страхотно!':'Попробуем ещё раз!'}</h2>
+    <p>${success?'Урок завершён — ещё один шаг к свободному болгарскому.':'Чтобы открыть следующий урок, нужно набрать минимум 70% правильных ответов.'}</p>
+    <div class="result-grid"><div class="result-stat"><strong>${accuracy}%</strong><span>Точность</span></div>
+    <div class="result-stat"><strong>+<span id="earnedXP">${xp}</span></strong><span>XP за урок</span></div>
+    <div class="result-stat"><strong>${r.maxCombo||0}</strong><span>Лучшее комбо</span></div></div>
+    <p class="muted">Правильно с первого раза: ${r.correct} из ${r.total}</p>
+    ${r.unlocked?`<div class="result-unlock">🔓 Открыт новый урок<small>${units[r.i+1].name}</small></div>`:''}
+    ${r.newAwards?`<p class="combo-toast">🏅 Новых достижений: ${r.newAwards}</p>`:''}
+    <div class="result-actions">
+    ${success?`<button class="primary" onclick="nextAfterResult()">${next<0?'Перейти к повторению':'Следующий урок →'}</button><button onclick="go('learn')">На карту обучения</button><button onclick="start(${r.i})">Повторить урок</button>`:`<button class="primary" onclick="start(${r.i})">Повторить урок</button><button onclick="go('learn')">На карту обучения</button>`}
+    </div>
+    </section>`;
+  if(!r.celebrated){
+   r.celebrated=true;
+   if(success)aliveConfetti();
+   if(motionOK()&&xp>0){const el=$('earnedXP'),t=performance.now();function tick(now){const f=Math.min(1,(now-t)/620);if(!el.isConnected)return;el.textContent=Math.round(xp*(1-(1-f)**3));if(f<1)requestAnimationFrame(tick);}requestAnimationFrame(tick)}
+  }
+}
+function auroraQuestion(){
+ const r=run;
+ if(!r)return;
+ document.body.classList.add('in-lesson');
+ if(player){player.pause();player=null}speechToken++;
+ if(r.pos>=r.q.length){showLessonResult(r);return;}
+ const q=r.q[r.pos];if(q.listen)q.rev=false;
+ const a=q.w[q.rev?0:1],prompt=q.w[q.rev?1:0];
+ if(!q.opts)q.opts=shuffle([a,...shuffle([...new Set((r.i>=0&&r.i<basics.length?units[r.i].words:all).map(w=>w[q.rev?0:1]))].filter(x=>x!==a)).slice(0,r.i>=0&&r.i<6?2:3)]);
+ r.selected=null;r.checked=false;
+ const activity=q.listen?'Аудирование':q.tiles?'Составление фразы':q.type?'Письмо':q.newWord?'Новая лексика':'Перевод';
+ const instruction=q.listen?'Послушай и выбери перевод':q.newWord?'Выбери значение нового слова':q.rev?'Переведи на болгарский':'Переведи на русский';
+ const title=r.i<0?'Тренировка':units[r.i].name;
+ const percent=r.pos/r.q.length*100;
+ const audio=(slow=false)=>`<button type="button" class="audio-control" aria-label="${slow?'Медленнее':'Прослушать'}" onclick="speak('${q.w[0]}',${slow})">${slow?'🐢 Медленно':q.listen?'🔊 Слушать':'🔊'}</button>`;
+ $('view').innerHTML=`
+ <div class="lesson-top"><button class="lesson-close" onclick="go('learn')" aria-label="Выйти из урока">✕</button>
+ <div class="lesson-meter"><div class="lesson-caption"><span>${title}</span><span id="lessonCount">${r.pos+1}/${r.q.length}</span></div><div class="track" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="${r.q.length}" aria-valuenow="${r.pos}"><i style="width:${percent}%"></i></div></div>
+ <div class="combo-pill ${r.combo>=3?'is-hot':''}" id="comboPill" aria-label="Серия правильных ответов">🔥 ${r.combo||0}</div></div>
+ <section class="panel exercise-card"><div class="exercise-tag">${activity}</div><h2>${instruction}</h2>
+ <div class="prompt-card"><div class="prompt-lion" aria-hidden="true">${lionMarkup()}</div>
+ <div class="prompt-text">${q.listen?'<div class="listen-controls">'+audio()+audio(true)+'</div>':prompt}</div>${q.rev||q.listen?'':audio()}</div>
+ ${q.tiles?`<div id="built" aria-label="Собранная фраза"></div><div id="tiles">${shuffle(a.split(' ')).map(t=>`<button onclick="tile(this)">${t}</button>`).join('')}</div>`:q.type?'<input id="answer" aria-label="Введи перевод" placeholder="Напиши ответ…" autocomplete="off" autocapitalize="off" lang="bg">':`<div class="exercise-choice-area">${q.opts.map((o,i)=>`<button class="choice" aria-pressed="false" onclick="pick(${i})"><span class="choice-key" aria-hidden="true">${i+1}</span><span class="choice-label">${o}</span></button>`).join('')}</div>`}
+ ${q.newWord?`<details><summary>Нужна подсказка?</summary>${q.w[1]}</details>`:''}
+ <div class="answer-footer"><div id="feedback" aria-live="polite"></div><button id="check" class="primary" onclick="check()" disabled>Проверить</button></div></section>`;
+ aliveIn($('view').querySelector('.exercise-card'));
+ const input=$('answer');if(input){
+  input.addEventListener('input',refreshCheck);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check()}});
+ }
+ if(q.listen||q.newWord)speak(q.w[0]);
+}
+question=auroraQuestion;
+check=function(){
+ const r=run;if(!r||r.finished)return;
+ if(r.checked){r.pos++;question();smartScroll($('view').querySelector('.lesson-top')||$('view').querySelector('.result-screen'),'question',r);return;}
+ const q=r.q[r.pos],a=q.w[q.rev?0:1];
+ const v=q.tiles?Array.from($('built').children).map(b=>b.textContent).join(' '):q.type?$('answer').value:q.opts[r.selected];
+ if(!v||!v.trim())return;
+ const ok=norm(v)===norm(a),beforeAwards=earnedCount();
+ r.checked=true;
+ if(ok){
+  if(!q.retry){r.correct++;s.xp+=10;r.combo=(r.combo||0)+1;r.maxCombo=Math.max(r.maxCombo||0,r.combo);}
+  if(!s.known.includes(q.w[0]))s.known.push(q.w[0]);
+  if(q.retry||r.i===-1||r.i===-3)s.errors=s.errors.filter(w=>w!==q.w[0]);
+ }else{
+  r.combo=0;
+  if(!s.errors.includes(q.w[0]))s.errors.push(q.w[0]);
+  if(!q.retry)r.q.push({...q,retry:true,tiles:false,type:false,newWord:false});
+ }
+ save();
+ const newAward=earnedCount()>beforeAwards;
+ reaction(newAward?'award':ok?'good':'bad');
+ if(newAward)r.newAwards=(r.newAwards||0)+earnedCount()-beforeAwards;
+ const combo=$('comboPill');combo.textContent='🔥 '+(r.combo||0);combo.classList.toggle('is-hot',(r.combo||0)>=3);
+ if(q.opts&&!q.tiles&&!q.type){
+  document.querySelectorAll('.exercise-choice-area .choice').forEach((b,i)=>{
+   b.disabled=true;b.classList.toggle('answer-right',norm(q.opts[i])===norm(a));
+   b.classList.toggle('answer-wrong',i===r.selected&&!ok);b.setAttribute('aria-pressed',String(i===r.selected));
+  });
+ }
+ if($('answer'))$('answer').disabled=true;
+ document.querySelectorAll('#tiles button,#built button').forEach(b=>b.disabled=true);
+ const praise=['Отлично!','Браво!','Прекрасно!','Верно!'];
+ const celebration=ok&&!q.retry&&r.combo>0&&r.combo%3===0;
+ $('feedback').innerHTML=`<div class="answer-feedback ${ok?'':'is-wrong'}"><div class="feedback-heading"><span class="feedback-icon">${ok?'✓':'↻'}</span>${ok?praise[(r.combo||0)%praise.length]:'Правильный ответ: '+a}</div><p>${q.w[0]} — ${q.w[1]}</p>${celebration?`<div class="combo-toast">🔥 ${r.combo} правильных подряд!</div>`:''}${newAward?'<div class="combo-toast">🏅 Новая награда!</div>':''}</div>`;
+ const bar=document.querySelector('.lesson-meter .track'),progress=Math.min(100,(r.pos+1)/r.q.length*100);
+ if(bar){bar.setAttribute('aria-valuemax',r.q.length);bar.setAttribute('aria-valuenow',r.pos+1);bar.querySelector('i').style.width=progress+'%';}
+ $('lessonCount').textContent=(r.pos+1)+'/'+r.q.length;
+ const panel=$('feedback').closest('.exercise-card');panel.classList.add(ok?'alive-good':'alive-bad');
+ $('check').disabled=false;$('check').textContent='Продолжить →';
+ smartScroll($('check'),'feedback',r);
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.audio-control,.word-audio button');
+ if(!b)return;
+ // Reuse the exact existing neural recording/player. This adds visual feedback only.
+ document.querySelectorAll('.is-playing').forEach(x=>x.classList.remove('is-playing'));
+ const audio=player;
+ if(!audio)return;
+ const clear=()=>b.classList.remove('is-playing');
+ b.classList.add('is-playing');
+ audio.addEventListener('ended',clear,{once:true});audio.addEventListener('pause',clear,{once:true});audio.addEventListener('error',clear,{once:true});
+ setTimeout(()=>{if(audio.paused||audio!==player)clear()},400);
+});
+function settingsPage(){
+ const rate=Number(s.voiceRate)||1;
+ $('view').innerHTML=`<h2 class="page-heading">Настройки</h2>
+ <section class="panel settings-card"><h3>Оформление</h3><div class="setting-row"><div><b>Цветовая тема</b><span>Выбери комфортный режим</span></div><div class="theme-options"><button class="${s.dark?'setting-active':''}" aria-pressed="${s.dark}" onclick="s.dark=true;save();render()">🌙 Тёмная</button><button class="${!s.dark?'setting-active':''}" aria-pressed="${!s.dark}" onclick="s.dark=false;save();render()">☀️ Светлая</button></div></div></section>
+ <section class="panel settings-card"><h3>Обучение</h3><div class="setting-row"><div><b>Ежедневная цель</b><span>Количество уроков в день</span></div><select aria-label="Ежедневная цель" onchange="s.goal=Number(this.value);save();render()">${[1,2,3,5].map(n=>`<option value="${n}" ${n===s.goal?'selected':''}>${n} урок(а)</option>`).join('')}</select></div>
+ <label class="setting-row"><div><b>Звуки ответов и наград</b><span>Короткие сигналы успеха и обратной связи</span></div><input class="setting-switch" type="checkbox" ${s.feedbackSound!==false?'checked':''} onchange="s.feedbackSound=this.checked;save();if(this.checked)feedbackTone('good')"></label>
+ <label class="setting-row"><div><b>Вибрация</b><span>${typeof navigator.vibrate==='function'?'При ответах и завершении уроков':'Недоступна в этом браузере (например, Safari на iPhone)'}</span></div><input class="setting-switch" type="checkbox" ${s.haptics!==false?'checked':''} onchange="s.haptics=this.checked;save();if(this.checked)haptic('finish');else if(typeof navigator.vibrate==='function')navigator.vibrate(0)"></label></section>
+ <section class="panel settings-card"><h3>Голос</h3><div class="voice-profile"><span class="voice-avatar">🔊</span><div><b>Глас БГ · Мужской голос 2</b><span>Нейросетевые записи: ${Object.keys(window.BULGARIO_VOICE||{}).length} / 392</span></div></div>
+ <div class="setting-row"><div><b>Темп озвучки</b><span>Для обычного прослушивания</span></div><select aria-label="Темп озвучки" onchange="s.voiceRate=Number(this.value);save();speak('Здравей')">${[.85,.95,1].map(n=>`<option value="${n}" ${n===rate?'selected':''}>${n===.85?'Спокойный':n===.95?'Учебный':'Естественный'}</option>`).join('')}</select></div>
+ <div class="voice-preview"><span><strong>Добро утро</strong><small>Доброе утро</small></span><div class="word-audio"><button onclick="speak('Добро утро')">🔊 Слушать</button><button onclick="speak('Добро утро',true)">🐢 Медленно</button></div></div>
+ <div class="voice-preview"><span><strong>Здравей</strong><small>Привет</small></span><div class="word-audio"><button onclick="speak('Здравей')">🔊 Слушать</button><button onclick="speak('Здравей',true)">🐢 Медленно</button></div></div></section>
+ <section class="panel settings-card"><h3>Прогресс</h3><p class="muted">Прогресс гостя хранится в браузере. В аккаунте доступна облачная синхронизация.</p><button class="danger-button" onclick="if(confirm('Удалить весь прогресс?')){window.resetProgress?window.resetProgress():(localStorage.removeItem('bulgario'),location.reload())}">Сбросить прогресс</button><p class="muted">Bulgario · v${APP_VERSION}</p></section>`;
+}
+function practicePage(){
+ const view=$('view'),hero=view.querySelector('.hero');
+ if(!hero)return;
+ const cards=[...view.querySelectorAll(':scope > .panel')];
+ const info=[['📚','Изученные слова','Повторяй слова, которые уже знаешь.'],['🧠','Работа над ошибками','Закрепи слова, вызвавшие трудности.'],['⚡','Смешанная тренировка','Объединяет новые знания и сложные слова.']];
+ cards.forEach((card,i)=>{
+  const data=info[i];if(!data)return;
+  card.classList.add('practice-card');
+  const h=card.querySelector('h3'),p=card.querySelector('p'),btn=card.querySelector('button');
+  h.textContent=data[1];
+  if(i===2)p.textContent=data[2];
+  const icon=document.createElement('span');icon.className='practice-icon';icon.textContent=data[0];icon.setAttribute('aria-hidden','true');
+  const description=document.createElement('div');description.className='practice-copy';description.append(h,p);
+  card.replaceChildren(icon,description,btn);
+ });
+}
+const auroraRender2=render;
+render=function(){
+ auroraRender2();
+ if(run)return;
+ if(page==='settings')settingsPage();
+ if(page==='practice')practicePage();
+};
+const oldPositionPath=positionPath;
+positionPath=function(){
+ if(!pathPanel||!pathButton)return;
+ oldPositionPath();
+ if(!pathPanel||!pathButton)return;
+ const r=pathButton.getBoundingClientRect(),h=window.visualViewport?.height||innerHeight;
+ if(r.bottom<0||r.top>h){closePath();return}
+ const current=parseFloat(pathPanel.style.top)||12;
+ pathPanel.style.top=Math.max(12,Math.min(current,h-pathPanel.offsetHeight-12))+'px';
+};
+window.addEventListener('resize',positionPath);
+window.addEventListener('scroll',positionPath,{passive:true,capture:true});
+window.visualViewport?.addEventListener('resize',positionPath);
+
 render();welcome();</script><style>
 #accountDialog{width:min(440px,92vw);border:1px solid var(--line,#ddd);border-radius:24px;padding:28px;background:var(--panel,#fff);color:var(--fg,#24372c);box-shadow:0 24px 90px #0004}#accountDialog::backdrop{background:#10291e99;backdrop-filter:blur(5px)}#accountDialog input,#accountDialog button{width:100%;margin:6px 0;box-sizing:border-box}#accountDialog h2{margin:8px 0}#accountDialog .closeAccount{width:auto;float:right}#accountStatus{font-size:13px;overflow-wrap:anywhere}#accountMessage{min-height:24px;overflow-wrap:anywhere}#welcomeAccount{margin-top:12px}#accountDialog[open]{animation:accountIn .25s ease-out}@keyframes accountIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#accountDialog[open]{animation:none}}
 
@@ -98,4 +346,321 @@ aside #nav button{width:auto;min-width:0;flex:0 0 auto;margin:0;padding:10px 12p
 @media(max-width:850px){
  aside{position:static;top:auto;bottom:auto;z-index:auto;background:var(--panel);box-shadow:none;}
 }
-</style><style>#voiceNotice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;background:#26344a;color:white;padding:12px 18px;border-radius:12px;max-width:90vw;box-shadow:0 4px 20px #0004}.choice:focus-visible,button:focus-visible{outline:3px solid #65b9ff;outline-offset:3px}.node .circle:not(.locked):hover{filter:brightness(1.12)}@media(prefers-reduced-motion:no-preference){.choice{transition:transform .15s,filter .15s}.choice:active{transform:scale(.98)}}</style><style>.word-audio{display:flex;gap:6px;flex-shrink:0}.word-audio button{padding:10px 12px}.word>span:first-child{min-width:0;overflow-wrap:anywhere}</style><style>@media(max-width:850px){#view:has(#check){padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px));}} @media(prefers-reduced-motion:no-preference){#feedback:not(:empty){animation:smartFeedback .22s ease-out;}@keyframes smartFeedback{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}</style><style id="lesson-popover-fix">.lesson-popover{position:fixed;z-index:9000;width:min(340px,calc(100vw - 24px));padding:20px;border-radius:20px;background:#249b59;color:#fff;box-shadow:0 6px 0 #16753e,0 12px 30px #0004;--arrow:50%;animation:popAppear .18s ease-out;}.lesson-popover:before{content:'';position:absolute;left:var(--arrow);top:-10px;width:20px;height:20px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px;z-index:-1}.lesson-popover.pop-above:before{top:auto;bottom:-10px}.lesson-popover h3{margin:0 0 8px;font-size:22px;color:inherit}.lesson-popover p{margin:0 0 16px;color:inherit}.lesson-popover button{display:block;width:100%;background:#fff;color:#16753e;border:0;border-radius:13px;box-shadow:0 5px #c5e1ce;font-weight:850;letter-spacing:.5px}.lesson-popover.pop-locked{background:#65766d;box-shadow:0 6px #48584e}.lesson-popover button:disabled{opacity:.7;cursor:default}@keyframes popAppear{from{opacity:0;transform:translateY(-5px) scale(.96)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.lesson-popover{animation:none}}</style></html>
+</style><style>#voiceNotice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;background:#26344a;color:white;padding:12px 18px;border-radius:12px;max-width:90vw;box-shadow:0 4px 20px #0004}.choice:focus-visible,button:focus-visible{outline:3px solid #65b9ff;outline-offset:3px}.node .circle:not(.locked):hover{filter:brightness(1.12)}@media(prefers-reduced-motion:no-preference){.choice{transition:transform .15s,filter .15s}.choice:active{transform:scale(.98)}}</style><style>.word-audio{display:flex;gap:6px;flex-shrink:0}.word-audio button{padding:10px 12px}.word>span:first-child{min-width:0;overflow-wrap:anywhere}</style><style>@media(max-width:850px){#view:has(#check){padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px));}} @media(prefers-reduced-motion:no-preference){#feedback:not(:empty){animation:smartFeedback .22s ease-out;}@keyframes smartFeedback{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}</style><style id="lesson-popover-fix">.lesson-popover{position:fixed;z-index:9000;width:min(340px,calc(100vw - 24px));padding:20px;border-radius:20px;background:#249b59;color:#fff;box-shadow:0 6px 0 #16753e,0 12px 30px #0004;--arrow:50%;animation:popAppear .18s ease-out;}.lesson-popover:before{content:'';position:absolute;left:var(--arrow);top:-10px;width:20px;height:20px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px;z-index:-1}.lesson-popover.pop-above:before{top:auto;bottom:-10px}.lesson-popover h3{margin:0 0 8px;font-size:22px;color:inherit}.lesson-popover p{margin:0 0 16px;color:inherit}.lesson-popover button{display:block;width:100%;background:#fff;color:#16753e;border:0;border-radius:13px;box-shadow:0 5px #c5e1ce;font-weight:850;letter-spacing:.5px}.lesson-popover.pop-locked{background:#65766d;box-shadow:0 6px #48584e}.lesson-popover button:disabled{opacity:.7;cursor:default}@keyframes popAppear{from{opacity:0;transform:translateY(-5px) scale(.96)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.lesson-popover{animation:none}}</style>
+<style id="bulgario-10">/* Bulgario 10 — original design system */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--sidebar:244px}
+body{--bg:#edf3f0;--fg:#19352e;--panel:#fff;--line:#d5e4de;--hot:#0c9461;--green:#107e58;--soft:#edf6f1;--sub:#577369;--shadow:0 12px 40px #173a2910;--gold:#ab6b05;--accent:#0f9467;--primary-text:white;--press:#096840;--danger:#b72f46;background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+body.dark{--bg:#101c1b;--fg:#eef6f1;--panel:#182b28;--line:#30443e;--hot:#6ae2ad;--green:#75d7a8;--soft:#213832;--sub:#a4b9b0;--shadow:0 12px 36px #07141050;--gold:#ffd278;--accent:#5cd9a0;--primary-text:#0c3025;--press:#258858;--danger:#ff8f9b}
+body{background-image:radial-gradient(ellipse at 87% 2%,#38b58112,transparent 36%);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,p{overflow-wrap:break-word}h2,h3{line-height:1.2}
+h1{color:var(--fg);font-size:29px;font-weight:900;letter-spacing:-1.6px}
+h2{font-weight:850;letter-spacing:-.8px}
+.muted{color:var(--sub);opacity:1;font-size:13px}
+button,input,select{font-family:inherit}
+button{border-radius:14px;min-height:43px;transition:background .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease);-webkit-tap-highlight-color:transparent}
+button:hover{filter:none;transform:none;background:var(--soft)}
+button:active:not(:disabled){transform:translateY(2px);scale:1}
+button:disabled{opacity:.55}
+.primary{color:var(--primary-text);background:var(--accent);border:1px solid transparent;box-shadow:0 4px var(--press);font-weight:850;letter-spacing:.1px}
+.primary:hover:not(:disabled){background:var(--hot);filter:brightness(1.05);transform:translateY(-2px)}
+.primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px var(--press)}
+.primary:disabled{color:var(--sub);background:var(--soft);border-color:var(--line);box-shadow:none;opacity:1}
+aside{width:var(--sidebar);padding:28px 18px;display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);box-shadow:none;overflow-y:auto}
+aside h1{margin:0 0 34px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+aside h1 .brandlion{width:38px;flex-shrink:0}aside h1>span:last-child:not(.brandlion){margin-left:-8px;color:var(--hot)!important}
+aside #nav{display:grid;gap:7px}
+aside #nav button{display:flex;align-items:center;gap:12px;padding:12px 13px;width:100%;margin:0;border:1px solid transparent;font-size:14px;font-weight:750;color:var(--sub);text-align:left;background:transparent}
+.nav-icon{display:inline-grid;place-items:center;flex:none;width:33px;height:33px;border-radius:10px;background:var(--soft);font-size:18px}
+aside #nav button:hover{background:var(--soft);color:var(--fg)}
+aside #nav button.active{color:var(--hot);border-color:#57d79846;background:#50bc8e18}
+aside #nav button.active .nav-icon{background:#45bf8530}
+aside .muted{margin:28px 10px 0}
+aside .home-link{margin-top:12px;text-align:left;background:transparent;opacity:1;color:var(--sub);border-color:var(--line);font-size:13px}
+#sideAccount{margin-top:auto!important;padding:12px 10px;color:var(--fg);text-align:left;font-size:13px}
+main{max-width:1500px;margin-left:var(--sidebar);padding:30px clamp(22px,3vw,48px) 48px;gap:28px;grid-template-columns:minmax(0,1fr) minmax(245px,290px)}
+.right{top:26px}
+.panel,.next-card{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);border-radius:24px;padding:22px}
+#view>.panel{animation:auroraEnter .32s var(--ease) both}
+.hero{background:linear-gradient(115deg,#07573e 0%,#09704d 63%,#148460 100%);border:1px solid #ffffff20;border-radius:27px;min-height:166px;padding:26px 28px;box-shadow:0 14px 32px #064b352e;isolation:isolate}
+.hero:after{width:250px;height:250px;top:-30px;right:-65px;border:1px solid #ffffff45;box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff08;z-index:-1}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 50%,#baffce20,transparent 62%);z-index:-1;pointer-events:none}
+.hero>div{position:relative;z-index:2;min-width:0;font-size:14px;font-weight:600;line-height:1.5}
+.hero h2{font-size:clamp(23px,3vw,32px);line-height:1.1;margin:7px 0 9px;font-weight:850}
+.hero .mascot{flex:0 0 auto;width:110px;text-align:center;line-height:1;filter:drop-shadow(0 8px 8px #00382644)}
+.hero .mascot:not(:has(svg)){font-size:65px}
+.track{height:11px;background:var(--line);overflow:hidden;border-radius:99px;box-shadow:inset 0 1px 2px #0001}
+.track i{transition:width .5s var(--ease);background:linear-gradient(90deg,#35bb81,#8be5ae);box-shadow:none;border-radius:99px}
+.next-card{padding:21px 22px;gap:16px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#5fcf9810,var(--panel) 70%);border-color:#39ae7955}
+.next-card:before{content:'';position:absolute;width:3px;height:66%;left:0;top:17%;background:var(--accent);border-radius:0 6px 6px 0}
+.next-card small{color:var(--hot);font-size:10px;letter-spacing:.12em}
+.next-card h3{margin:6px 0;font-size:22px}
+.next-card .primary{white-space:nowrap}
+.course-progress{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 9px;font-size:13px;color:var(--sub);font-weight:700}
+.course-progress strong{color:var(--hot)}
+#view>h3{margin:30px 0 17px;padding:0 0 9px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--fg);font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px}
+#view>h3::before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #58c58d22}
+.node{width:min(420px,84%);min-height:94px;padding:13px 15px;gap:16px;border-radius:21px;margin:17px auto;background:var(--panel);box-shadow:0 4px 12px #071a1410;transition:border-color .2s,background .2s,box-shadow .2s}
+.node:after{left:49px;top:100%;height:17px;border-left:2px solid var(--line);z-index:-1}
+.node:has(+h3):after{display:none}
+.node:hover{border-color:#54c58e66}
+.node b{font-size:16px;letter-spacing:-.2px;display:block;margin-bottom:4px}
+.node .circle{border:1px solid #ffffff30;width:67px;height:64px;border-radius:20px;box-shadow:0 4px #087844,0 8px 16px #0e7e5030;background:linear-gradient(145deg,#38ba82,#159160);font-size:27px;display:grid;place-items:center;color:#fff;line-height:1;flex-shrink:0;position:relative;animation:none}
+.node .circle.locked{background:var(--soft);border-color:var(--line);box-shadow:0 3px var(--line);filter:saturate(.25);color:var(--sub);opacity:.85}
+.node .circle.locked:hover{filter:saturate(.25)}
+.node .circle.pop-active{box-shadow:0 0 0 4px #56c68f50,0 4px #087844}
+.node.node-current{border-color:var(--accent);background:linear-gradient(115deg,#3ebe8a1b,var(--panel) 70%);box-shadow:0 0 0 2px #3ebe8a18,var(--shadow)}
+.node.node-current .circle{background:linear-gradient(155deg,#73e2a8,#23b77b);color:#063924;box-shadow:0 4px #108450,0 0 0 5px #46cf8d24}
+.node.node-current .circle:after{content:'';position:absolute;inset:-6px;border:1px solid #64e0a6;border-radius:25px;animation:currentPulse 2.8s ease-out infinite}
+.node.node-current .circle.alive-next{outline:none}
+.node.node-done .circle{background:linear-gradient(145deg,#fbd278,#ecaa4c);color:#53350b;box-shadow:0 4px #ad7426}
+.node.node-done .node-state{color:var(--gold)}
+.node.node-locked b{color:var(--sub)}
+.node-state{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--hot);margin-top:7px}
+.node-locked .node-state{color:var(--sub)}
+.lesson-popover{z-index:9000;background:var(--panel);color:var(--fg);border:1px solid var(--accent);box-shadow:0 12px 50px #061d1755;padding:20px;border-radius:22px;transform-origin:var(--arrow) top;animation:auroraPopover .22s var(--ease)}
+.lesson-popover:before{border-left:1px solid var(--accent);border-top:1px solid var(--accent);z-index:-1}
+.lesson-popover.pop-above{transform-origin:var(--arrow) bottom}
+.lesson-popover.pop-above:before{border:0;border-right:1px solid var(--accent);border-bottom:1px solid var(--accent)}
+.lesson-popover h3{font-size:21px}
+.lesson-popover p{color:var(--sub);font-size:14px}
+.lesson-popover button{color:var(--primary-text);background:var(--accent);box-shadow:0 4px var(--press);letter-spacing:0;border:0}
+.lesson-popover.pop-locked{background:var(--panel);border-color:var(--line);box-shadow:0 12px 40px #00191044}
+.lesson-popover.pop-locked:before{border-color:var(--line)}
+.lesson-popover button:disabled{background:var(--soft);color:var(--sub);box-shadow:none}
+.dashboard-panel h3{font-size:16px;margin:0 0 14px}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:17px;font-weight:800}
+.dash-head .flag{width:25px;height:17px;margin-right:6px}
+.level-badge{background:var(--soft);font-size:11px;color:var(--hot);padding:5px 8px;border-radius:9px;white-space:nowrap}
+.stat-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-cell{border:1px solid var(--line);background:var(--soft);padding:11px;border-radius:14px;min-width:0}
+.stat-cell .stat-value{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.8px}
+.stat-cell small{display:block;color:var(--sub);font-size:11px}
+.stat-cell:first-child .stat-value{color:var(--gold)}
+.stat-cell:nth-child(2) .stat-value{color:var(--hot)}
+.goal-line{display:flex;align-items:center;gap:10px}
+.goal-ring{width:60px;height:60px;flex-shrink:0;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.goal-ring:after{content:attr(data-count);width:46px;height:46px;display:grid;place-items:center;background:var(--panel);border-radius:50%;font-weight:800;font-size:13px}
+.goal-copy b{font-size:14px;display:block}.goal-copy span{font-size:12px;color:var(--sub)}
+.week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px;text-align:center}
+.day-cell{display:grid;gap:5px;justify-items:center;font-size:10px;color:var(--sub)}
+.day-cell i{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;font-style:normal;background:var(--soft);font-size:12px}
+.day-cell.is-done i{background:var(--accent);color:var(--primary-text);border-color:transparent;font-weight:900}
+.day-cell.is-today i{outline:2px solid var(--accent);outline-offset:2px}
+.coach-card{display:flex;gap:13px;align-items:center;padding:17px}
+.coach-card .mascot{width:65px;flex-shrink:0}
+.coach-card b{font-size:13px}.coach-card p{margin:3px 0 0;font-size:12px}
+.mobile-summary{display:none}
+#view .page-heading{font-size:clamp(26px,4vw,36px);margin:8px 0 24px}
+#view>input{margin-bottom:5px}
+.word{gap:10px;padding:13px 0}.word b{font-size:18px}
+.word-audio button{background:var(--soft);min-width:44px;border-radius:13px}
+.word-audio button:hover{border-color:var(--accent);background:#50c79622}
+input,select{border-color:var(--line);background:var(--soft);border-radius:14px;accent-color:var(--accent)}
+input[type=checkbox]{width:20px!important;height:20px;vertical-align:middle}
+.award-grid{gap:13px}.award-card{border-radius:20px;padding:16px;box-shadow:0 5px 16px #061a1310}
+.award-earned{border-color:#e6b45e;background:linear-gradient(145deg,#eeb65b17,var(--panel) 70%);box-shadow:0 4px #dbab4730}
+.award-earned .award-icon{background:#ffd47c2a;box-shadow:inset 0 0 0 1px #e9b55b55}
+.award-earned .award-status{color:var(--gold)!important}
+.award-pending{border-style:solid;background:var(--panel)}
+.award-pending h3,.award-pending p{color:var(--sub)}
+.award-pending .award-icon{background:var(--soft);filter:grayscale(1);opacity:.55}
+.award-card .track{height:7px}
+.welcome{padding:32px clamp(20px,7vw,100px);background:radial-gradient(ellipse at 84% 38%,#27926a18,transparent 52%),var(--bg);gap:28px}
+.welcome-head h1{color:var(--fg);font-size:32px}
+.welcome-grid{gap:clamp(25px,6vw,80px);max-width:1120px}
+.welcome h2{font-size:clamp(43px,6.1vw,80px);letter-spacing:-.06em;line-height:1.04}
+.welcome h2 em{color:var(--hot)}
+.welcome p{color:var(--sub);opacity:1;font-size:18px}
+.welcome .lesson-label{color:var(--hot);letter-spacing:.1em;font-size:11px}
+.welcome .primary{max-width:380px;padding:17px 26px;margin:12px 0 8px;font-size:17px}
+#welcomeAccount{margin:8px 0 8px;display:block;width:min(380px,100%);background:transparent}
+.welcome-features{gap:15px;margin-top:19px;color:var(--sub)}
+.welcome-features span{padding:0;background:transparent;border:0;box-shadow:none;font-size:13px;font-weight:650}
+.welcome-features span:before{content:'✓';color:var(--hot);margin-right:5px;font-weight:900}
+.welcome-art{background:radial-gradient(ellipse at 50% 40%,#b5efb9,#71cfa2 60%,#328764);border-radius:45% 45% 34% 34%;box-shadow:0 30px 90px #227d5340;max-width:450px;aspect-ratio:1/1;display:grid;place-content:center;position:relative;isolation:isolate;margin:auto;width:100%;padding:26px}
+.welcome-art:before,.welcome-art:after{content:'';position:absolute;inset:-12px;border-radius:inherit;border:1px solid #66ce9760;z-index:-1}
+.welcome-art:after{inset:-24px;border-color:#66ce9730}
+.welcome-art svg{width:clamp(140px,26vw,310px);max-width:100%;margin:auto}
+.welcome-art strong{font-size:clamp(16px,2.4vw,25px);color:#134932;letter-spacing:-.4px;margin-top:10px}
+.welcome-foot{color:var(--sub);opacity:1}
+#accountDialog{background:var(--panel);border-color:var(--line);border-radius:27px;padding:26px;box-shadow:0 30px 100px #0006}
+#accountDialog::backdrop{background:#071814b0;backdrop-filter:blur(8px)}
+#accountDialog h2{font-size:26px}
+#accountStatus{color:var(--sub)}
+#voiceNotice{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* Distraction-free lesson space: header and exercise card */
+body.in-lesson aside{display:none!important}
+body.in-lesson main{margin:0 auto;width:min(100%,790px);display:block;padding:28px 24px 54px}
+body.in-lesson .right{display:none}
+.lesson-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px;margin:0 0 25px}
+.lesson-close{width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:20px;color:var(--sub);background:var(--panel)}
+.lesson-meter{min-width:0}
+.lesson-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:750;color:var(--sub);margin-bottom:8px}
+.lesson-caption span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-meter .track{height:13px}
+.combo-pill{font-weight:800;font-size:12px;color:var(--gold);white-space:nowrap;background:#f4bd4c15;border:1px solid #f4bd4c40;padding:8px 10px;border-radius:14px}
+.combo-pill.is-hot{background:#f4bd4c28;animation:comboBeat .35s var(--ease)}
+.exercise-card{padding:clamp(19px,4vw,35px);margin:0;border-radius:28px;box-shadow:0 18px 50px #061d1722}
+.exercise-tag{color:var(--hot);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px}
+.exercise-card h2{margin:0 0 20px;font-size:clamp(23px,3.8vw,32px);line-height:1.18}
+.prompt-card{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line);border-radius:20px;background:var(--soft);margin-bottom:20px}
+.prompt-lion{width:62px;flex:0 0 62px;align-self:center;line-height:0}
+.prompt-lion svg{width:100%;height:auto}
+.prompt-text{font-size:clamp(19px,4vw,27px);font-weight:800;overflow-wrap:anywhere;line-height:1.25;min-width:0;flex:1}
+.listen-controls{display:flex;flex-wrap:wrap;gap:8px}
+.audio-control{background:var(--panel);padding:10px 12px;min-height:44px;min-width:45px;white-space:nowrap}
+.audio-control.is-playing{background:#45bc8520;border-color:var(--accent);animation:audioBeat .7s ease-in-out infinite alternate}
+.exercise-choice-area{display:grid;gap:10px}
+.exercise-choice-area .choice{margin:0;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:58px;background:var(--panel);box-shadow:0 3px var(--line);border:1px solid var(--line);border-radius:16px;font-weight:750;font-size:16px;text-align:left;overflow-wrap:anywhere}
+.choice-key{color:var(--sub);font-size:12px;flex-shrink:0;display:grid;place-items:center;width:25px;height:25px;background:var(--soft);border:1px solid var(--line);border-radius:8px}
+.choice-label{flex:1;min-width:0}
+.exercise-choice-area .choice:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}
+.exercise-choice-area .choice.selected{border:2px solid var(--accent);padding:13px 15px;background:#46ba8c15;box-shadow:0 3px #46ba8c70}
+.choice.selected .choice-key{background:var(--accent);color:var(--primary-text);border-color:transparent}
+.exercise-choice-area .choice.answer-right{background:#42b87f17;border-color:var(--accent);color:var(--hot);box-shadow:0 3px #46ba8c65;opacity:1}
+.exercise-choice-area .choice.answer-wrong{background:#e9627918;border-color:#e96279;color:var(--danger);box-shadow:0 3px #e9627950;opacity:1}
+.exercise-choice-area .choice:disabled:not(.answer-right):not(.answer-wrong){opacity:.6}
+#built{border-style:dashed;min-height:64px;background:var(--soft);box-shadow:none;padding:10px;display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start;margin:0 0 13px}
+#built:empty:before{content:'Собери фразу здесь';color:var(--sub);font-size:13px;padding:10px}
+#tiles{display:flex;gap:8px;flex-wrap:wrap}
+#tiles button,#built button{margin:0;padding:11px 15px;box-shadow:0 3px var(--line)}
+#tiles button:disabled,#built button:disabled{opacity:.75}
+#answer{min-height:58px;font-size:18px;width:100%}
+.exercise-card details{color:var(--sub);margin-top:17px;font-size:14px}
+.exercise-card summary{cursor:pointer;font-weight:700}
+.answer-footer{margin-top:24px}
+.answer-footer #check{margin:0!important;width:100%;font-size:16px;min-height:52px}
+#feedback:empty{display:none}
+#feedback:not(:empty){margin-bottom:13px;animation:feedbackLift .28s var(--ease) both}
+.answer-feedback{border-radius:18px;padding:15px 16px;border:1px solid #44c18b65;background:#44c18b12}
+.answer-feedback.is-wrong{border-color:#ed738b60;background:#ed738b12}
+.feedback-heading{display:flex;align-items:center;gap:10px;color:var(--hot);font-size:18px;font-weight:850;margin:0 0 6px}
+.is-wrong .feedback-heading{color:var(--danger)}
+.feedback-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#51cf9230;font-size:19px;flex:none}
+.is-wrong .feedback-icon{background:#ed738b22}
+.answer-feedback p{margin:0 0 0 42px;font-size:14px;color:var(--sub)}
+.combo-toast{font-size:12px;font-weight:800;color:var(--gold);margin-top:8px}
+#view .exercise-card.alive-in{animation:questionSlide .28s var(--ease) both}
+#view .exercise-card.alive-good{animation:none}
+#view .exercise-card.alive-bad{animation:aliveShake .28s ease}
+#view .result-screen{overflow:hidden;position:relative;text-align:center;padding:35px clamp(18px,4vw,40px);border:1px solid #4fbe8c55;background:radial-gradient(ellipse at 50% 0%,#45c98b24,transparent 55%),var(--panel)}
+.result-medal{width:126px;height:126px;margin:0 auto 20px;display:grid;place-items:center;border-radius:34px;background:linear-gradient(145deg,#ffdf94,#e5a84e);box-shadow:0 9px #bd802b,0 0 0 12px #eab35017;position:relative}
+.result-medal svg{width:94px;filter:drop-shadow(0 5px 4px #98652230)}
+.result-medal>span{position:absolute;bottom:-9px;right:-9px;padding:7px 10px;display:grid;place-items:center;background:var(--panel);border:2px solid #e8ac55;border-radius:15px;font-size:20px;box-shadow:0 6px 13px #0002}
+.result-screen h2{font-size:clamp(28px,5vw,39px);margin:10px 0}
+.result-screen>p{color:var(--sub);margin:6px auto 23px;max-width:510px}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+.result-stat{background:var(--soft);border:1px solid var(--line);padding:15px 7px;border-radius:17px;display:grid;gap:5px;min-width:0}
+.result-stat strong{font-size:clamp(20px,4vw,31px);color:var(--hot);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.result-stat:nth-child(2) strong,.result-stat:nth-child(3) strong{color:var(--gold)}
+.result-stat span{font-size:11px;color:var(--sub);font-weight:700}
+.result-actions{display:grid;gap:10px;margin-top:18px}
+.result-actions .primary{min-height:52px}
+.result-unlock{color:var(--hot);background:#4fbe8c18;border:1px solid #4fbe8c50;padding:12px;border-radius:15px;font-weight:750;font-size:13px;text-align:left}
+.result-unlock small{display:block;color:var(--sub);font-weight:600;margin-top:3px}
+.result-screen .result-medal{animation:resultMedal .6s var(--ease) both}
+.result-screen .result-stat{animation:auroraEnter .4s var(--ease) both}
+.result-screen .result-stat:nth-child(2){animation-delay:.09s}
+.result-screen .result-stat:nth-child(3){animation-delay:.18s}
+@keyframes auroraEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes currentPulse{0%{opacity:.75;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes auroraPopover{from{opacity:0;transform:scale(.94) translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes comboBeat{50%{transform:scale(1.10)}}
+@keyframes audioBeat{to{box-shadow:0 0 0 5px #51cf9229}}
+@keyframes feedbackLift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes questionSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes resultMedal{0%{opacity:0;transform:scale(.65) rotate(-8deg)}65%{opacity:1;transform:scale(1.07) rotate(3deg)}100%{transform:none}}
+@media(min-width:851px) and (max-width:1100px){main{grid-template-columns:minmax(0,1fr);padding:28px}.right{display:none}.mobile-summary{display:flex}.next-card{flex-wrap:wrap}}
+@media(max-width:850px){
+ body{font-size:15px}.welcome{padding:20px;gap:20px;min-height:100svh}
+ aside{position:static!important;display:flex;flex-direction:column;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px 13px;overflow:visible}
+ aside h1{font-size:27px;margin:0 0 13px;gap:6px}
+ aside #nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0;max-width:100%}
+ aside #nav button{width:100%;min-width:0;margin:0;padding:8px 5px;gap:5px;font-size:10px;white-space:normal;line-height:1.15;justify-content:flex-start;text-align:left}
+ .nav-icon{width:23px;height:26px;font-size:15px}
+ aside .muted{margin:9px 0 0;font-size:11px}
+ #sideAccount{margin:0!important;position:absolute;right:16px;top:15px;width:auto;max-width:52%;padding:8px 10px;font-size:11px;min-height:35px}
+ aside .home-link{display:none}
+ main{margin:0;max-width:none;padding:19px 15px 40px;display:block}
+ #view .panel{border-radius:20px}
+ .mobile-summary{display:flex}
+ .right{display:none}
+ .hero{min-height:123px;padding:19px;border-radius:22px}
+ .hero .mascot{width:77px}.hero .mascot:not(:has(svg)){font-size:46px}
+ .hero h2{font-size:24px;line-height:1.12}
+ .hero>div{font-size:12px}
+ .next-card{padding:17px;border-radius:20px;margin-top:12px;flex-wrap:nowrap}
+ .next-card h3{font-size:19px}
+ .next-card .primary{width:auto;padding:12px 13px;font-size:13px;white-space:normal}
+ .course-progress{margin-top:18px;font-size:12px}
+ #view>h3{font-size:16px;margin:24px 0 15px}
+ .node{width:86%;max-width:420px;min-height:83px;padding:10px 12px;gap:12px;margin:15px auto;border-radius:19px}
+ .node .circle{width:57px;height:55px;border-radius:17px;font-size:23px}
+ .node.node-current .circle:after{border-radius:22px}
+ .node b{font-size:15px}.node .muted{font-size:12px}
+ .node:after{left:40px;height:15px}
+ .node-state{font-size:10px;margin-top:4px}
+ .welcome-grid{grid-template-columns:1fr;gap:26px}.welcome-art{width:min(190px,58vw);padding:17px;grid-row:1}
+ .welcome-art svg{width:140px}.welcome-art strong{font-size:15px}
+ .welcome-head h1{font-size:27px}
+ .welcome h2{font-size:clamp(36px,10.8vw,58px);margin:10px 0;letter-spacing:-.05em}
+ .welcome p{font-size:15px;line-height:1.5;margin:12px 0}
+ .welcome .primary{width:100%;max-width:none;margin:8px 0}
+ #welcomeAccount{width:100%;max-width:none}
+ .welcome-features{font-size:12px;gap:12px;margin-top:12px}
+ .welcome-features span{font-size:12px}
+ .welcome-foot{font-size:12px}
+ body.in-lesson main{padding:19px 14px calc(33px + env(safe-area-inset-bottom))}
+ .lesson-top{gap:9px;margin:0 0 17px}
+ .lesson-close{width:39px;height:39px;min-height:39px}
+ .lesson-caption{font-size:11px}.combo-pill{font-size:11px;padding:7px}
+ .exercise-card{padding:19px 16px;border-radius:23px!important}
+ .exercise-card h2{font-size:23px;margin-bottom:16px}
+ .prompt-card{padding:13px;gap:9px;margin-bottom:16px;flex-wrap:wrap}
+ .prompt-lion{width:46px;flex-basis:46px}
+ .prompt-text{font-size:20px}
+ .audio-control{padding:9px;font-size:13px}
+ .exercise-choice-area .choice{padding:12px;min-height:54px;font-size:15px}
+ .exercise-choice-area .choice.selected{padding:11px}
+ .answer-footer{margin-top:20px}
+ .result-screen{padding:27px 15px}
+ .result-medal{width:100px;height:100px;border-radius:27px}
+ .result-medal svg{width:78px}
+ .result-grid{gap:7px}
+ .result-stat{padding:13px 5px}
+}
+.mobile-summary{align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;padding:10px 13px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--sub);font-weight:750;font-size:12px}
+.mobile-summary strong{color:var(--fg)}
+.mobile-summary .summary-goal{color:var(--hot);text-align:right}
+@media(max-width:360px){aside #nav button{font-size:9px}.nav-icon{width:20px}.node{width:86%}.next-card{flex-wrap:wrap}.next-card .primary{width:100%}.mobile-summary{font-size:11px}.lesson-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Grouped preferences and practice hub */
+.settings-card h3{margin:0 0 12px;font-size:19px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.setting-row>div:first-child{min-width:0}
+.setting-row b,.voice-profile b{display:block;font-size:15px}
+.setting-row span,.voice-profile span:not(.voice-avatar){display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.setting-row select{max-width:45%;font-size:13px;font-weight:700}
+.theme-options{display:flex;gap:5px}
+.theme-options button{background:var(--soft);font-size:12px;padding:9px 10px;min-height:39px}
+.theme-options .setting-active{border-color:var(--accent);color:var(--hot);background:#4fbe8c18}
+input.setting-switch{appearance:none;display:inline-block;width:43px!important;height:25px!important;background:var(--line);border:1px solid var(--line);flex:0 0 43px;border-radius:20px;position:relative;padding:0;cursor:pointer;margin:0;transition:background .2s}
+input.setting-switch:before{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;background:#fff;border-radius:50%;box-shadow:0 2px 3px #0002;transition:transform .2s var(--ease)}
+input.setting-switch:checked{background:#269d69;border-color:#269d69}
+input.setting-switch:checked:before{transform:translateX(18px)}
+.voice-profile{display:flex;align-items:center;gap:13px;margin:12px 0 15px}
+.voice-avatar{height:48px;width:48px;border-radius:14px;background:#45c68e25;display:grid;place-items:center;flex:none;font-size:25px}
+.voice-preview{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}
+.voice-preview>span{min-width:0}
+.voice-preview strong{font-size:16px}
+.voice-preview small{display:block;color:var(--sub);font-size:12px}
+.voice-preview .word-audio button{font-size:12px;padding:9px}
+.danger-button{border-color:#e96e7c55;background:#e96e7c10;color:var(--danger);font-size:13px}
+.practice-card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 14px;align-items:center}
+.practice-icon{display:grid;place-items:center;height:52px;width:52px;background:var(--soft);border:1px solid var(--line);border-radius:16px;font-size:27px}
+.practice-copy h3{margin:0 0 5px;font-size:18px}
+.practice-copy p{margin:0;color:var(--sub);font-size:13px}
+.practice-card>button{grid-column:2;justify-self:start}
+@media(max-width:480px){.setting-row:has(.theme-options){flex-wrap:wrap}.theme-options{width:100%}.theme-options button{flex:1}.voice-preview{flex-wrap:wrap}.voice-preview .word-audio{width:100%}.voice-preview .word-audio button{flex:1}.practice-card{grid-template-columns:45px 1fr}.practice-icon{width:45px;height:45px}.practice-card>button{grid-column:1/-1;width:100%}.settings-card{padding:18px}}
+</style>
+</html>
